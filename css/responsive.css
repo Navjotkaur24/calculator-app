@@ -1,0 +1,265 @@
+/* ============================================
+   CALCULATOR V4 — RESPONSIVE STYLES
+   Mobile adjustments for devices <= 600px
+   ============================================ */
+
+@media screen and (max-width: 600px) {
+  /* ============================================
+     1. BODY & LAYOUT ADJUSTMENTS
+     ============================================ */
+  body {
+    padding: 10px;
+    justify-content: flex-start;
+    padding-top: 20px;
+  }
+
+  .calculator-wrapper {
+    max-width: 100%;
+  }
+
+  .calculator {
+    padding: 16px;
+    border-radius: 22px;
+  }
+
+  /* ============================================
+     2. DISPLAY AREA — MOBILE
+     ============================================ */
+  .calc-display-wrapper {
+    padding: 12px 14px;
+    min-height: 80px;
+    border-radius: 16px;
+  }
+
+  .calc-display {
+    font-size: clamp(1.5rem, 7vw, 2rem);
+  }
+
+  .calc-previous {
+    font-size: 0.75rem;
+  }
+
+  /* ============================================
+     3. MEMORY BUTTONS — MOBILE
+     ============================================ */
+  .memory-buttons {
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .btn-memory {
+    height: 34px;
+    font-size: 0.65rem;
+    border-radius: 10px;
+  }
+
+  /* Reposition memory indicator */
+  .memory-indicator {
+    top: 6px;
+    left: 10px;
+  }
+
+  .memory-badge {
+    padding: 2px 6px;
+    font-size: 0.5rem;
+  }
+
+  .memory-value {
+    font-size: 0.6rem;
+    max-width: 60px;
+  }
+
+  /* ============================================
+     4. BUTTON GRID — MOBILE
+     ============================================ */
+  .calc-buttons {
+    gap: 8px;
+  }
+
+  .btn {
+    height: 52px;
+    font-size: 1rem;
+    border-radius: 14px;
+    min-height: 48px; /* Touch-friendly minimum */
+  }
+
+  .btn-operator {
+    font-size: 1.1rem;
+  }
+
+  .btn-equals {
+    font-size: 1.2rem;
+  }
+
+  .btn-function {
+    font-size: 0.875rem;
+  }
+
+  .btn-history-toggle {
+    font-size: 0.65rem;
+  }
+
+  .btn-history-toggle svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* ============================================
+     5. HISTORY PANEL — MOBILE
+     ============================================ */
+  .history-panel.open {
+    max-height: 140px;
+    padding: 8px 10px;
+  }
+
+  .history-list {
+    max-height: 100px;
+  }
+
+  .history-item {
+    padding: 6px 10px;
+    border-radius: 8px;
+  }
+
+  .history-item-expression {
+    font-size: 0.7rem;
+  }
+
+  .history-item-result {
+    font-size: 0.85rem;
+  }
+
+  .history-header {
+    font-size: 0.65rem;
+    margin-bottom: 6px;
+  }
+
+  /* ============================================
+     6. THEME TOGGLE — MOBILE
+     ============================================ */
+  .theme-toggle {
+    width: 36px;
+    height: 36px;
+  }
+
+  .calc-header {
+    margin-bottom: 12px;
+  }
+
+  /* ============================================
+     7. KEYBOARD HINT — MOBILE
+     ============================================ */
+  .keyboard-hint {
+    margin-top: 14px;
+    font-size: 0.6rem;
+  }
+
+  .keyboard-hint kbd {
+    padding: 1px 5px;
+    font-size: 0.55rem;
+  }
+
+  /* ============================================
+     8. CUSTOM CURSOR — DISABLE ON MOBILE
+     ============================================ */
+  .cursor-dot,
+  .cursor-ring {
+    display: none;
+  }
+
+  body {
+    cursor: auto;
+  }
+
+  .btn,
+  .btn-memory,
+  .theme-toggle,
+  .history-clear,
+  .history-item,
+  .context-menu-item {
+    cursor: auto;
+  }
+
+  /* ============================================
+     9. CONTEXT MENU — MOBILE
+     ============================================ */
+  .context-menu {
+    min-width: 140px;
+    border-radius: 10px;
+    padding: 4px;
+  }
+
+  .context-menu-item {
+    padding: 8px 10px;
+    font-size: 0.8rem;
+  }
+
+  /* ============================================
+     10. PRELOADER — MOBILE
+     ============================================ */
+  .preloader-calc {
+    width: 60px;
+    height: 80px;
+  }
+
+  .preloader-ring {
+    width: 100px;
+    height: 100px;
+    margin: -50px 0 0 -50px;
+  }
+
+  .preloader-equation {
+    font-size: 1rem;
+  }
+
+  .preloader-loading {
+    font-size: 0.75rem;
+  }
+}
+
+/* ============================================
+   11. EXTRA SMALL DEVICES <= 360px
+   ============================================ */
+@media screen and (max-width: 360px) {
+  .calculator {
+    padding: 12px;
+    border-radius: 18px;
+  }
+
+  .calc-buttons {
+    gap: 6px;
+  }
+
+  .btn {
+    height: 46px;
+    font-size: 0.9rem;
+    border-radius: 12px;
+  }
+
+  .btn-operator {
+    font-size: 1rem;
+  }
+
+  .btn-equals {
+    font-size: 1.1rem;
+  }
+
+  .memory-buttons {
+    gap: 5px;
+  }
+
+  .btn-memory {
+    height: 30px;
+    font-size: 0.55rem;
+    border-radius: 8px;
+  }
+
+  .calc-display-wrapper {
+    padding: 10px 12px;
+    min-height: 70px;
+  }
+
+  .calc-display {
+    font-size: clamp(1.3rem, 6vw, 1.7rem);
+  }
+}
