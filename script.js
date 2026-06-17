@@ -1,0 +1,59 @@
+let calculation='';
+function calculate(value){
+    calculation+=value;
+    document.querySelector('.result').innerHTML=calculation;
+    return calculation;
+}
+document.querySelector('.one').addEventListener('click',()=>{
+    calculate('1')
+});
+document.querySelector('.two').addEventListener('click',()=>{
+    calculate('2')
+});
+document.querySelector('.three').addEventListener('click',()=>{
+    calculate('3')
+});
+document.querySelector('.four').addEventListener('click',()=>{
+    calculate('4')
+});
+document.querySelector('.five').addEventListener('click',()=>{
+    calculate('5')
+});
+document.querySelector('.six').addEventListener('click',()=>{
+    calculate('6')
+});
+document.querySelector('.seven').addEventListener('click',()=>{
+    calculate('7')
+});
+document.querySelector('.eight').addEventListener('click',()=>{
+    calculate('8')
+});
+document.querySelector('.nine').addEventListener('click',()=>{
+    calculate('9')
+});
+document.querySelector('.zero').addEventListener('click',()=>{
+    calculate('0')
+});
+document.querySelector('.add').addEventListener('click',()=>{
+    calculate('+')
+});
+document.querySelector('.subtract').addEventListener('click',()=>{
+    calculate('-')
+});
+document.querySelector('.multiply').addEventListener('click',()=>{
+    calculate('*')
+});
+document.querySelector('.divide').addEventListener('click',()=>{
+    calculate('/')
+});
+document.querySelector('.decimal').addEventListener('click',()=>{
+    calculate('.')
+});
+document.querySelector('.equal').addEventListener('click',()=>{
+    calculation=eval(calculation);
+    document.querySelector('.result').innerHTML=calculation;
+});
+document.querySelector('.clear').addEventListener('click',()=>{
+    calculation='';
+     document.querySelector('.result').innerHTML=calculation;
+});
