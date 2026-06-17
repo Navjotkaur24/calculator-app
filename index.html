@@ -1,41 +1,185 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator — Premium</title>
+  <meta name="description" content="A premium glassmorphism calculator with memory, history, custom cursor, and light/dark themes.">
+
+  <!-- Preconnect for fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- CSS files -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/memory.css">
+  <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
-    <p class="heading">Calculator</p>
-    <p class="result"></p>
-    <div>
-        <button class="one js-black">1</button>
-        <button class="two js-black">2</button>
-        <button class="three js-black">3</button>
-        <button class="add js-orange">+</button>
+
+  <!-- ============================
+       SUPER PRELOADER OVERLAY
+       ============================ -->
+  <div id="preloader" class="preloader">
+    <div class="preloader-content">
+      <!-- Neon calculator icon -->
+      <div class="preloader-calc">
+        <div class="calc-body">
+          <div class="calc-screen"></div>
+          <div class="calc-keys">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+        <!-- Spinning ring around calculator -->
+        <div class="preloader-ring"></div>
+      </div>
+      <!-- Random math equations -->
+      <div id="preloader-equation" class="preloader-equation">12 + 7 = ?</div>
+      <div class="preloader-loading">Loading calculator...</div>
     </div>
-    <div>
-        <button class="four js-black">4</button>
-        <button class="five js-black">5</button>
-        <button class="six js-black">6</button>
-        <button class="subtract js-orange">-</button>
+  </div>
+
+  <!-- ============================
+       CUSTOM CURSOR ELEMENTS
+       ============================ -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <!-- ============================
+       CUSTOM RIGHT-CLICK MENU
+       ============================ -->
+  <div id="context-menu" class="context-menu">
+    <div class="context-menu-item" data-action="copy">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+      Copy Value
     </div>
-    <div>
-        <button class="seven js-black">7</button>
-        <button class="eight js-black">8</button>
-        <button class="nine js-black">9</button>
-        <button class="multiply js-orange">*</button>
+    <div class="context-menu-item" data-action="paste">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect></svg>
+      Paste Value
     </div>
-    <div>
-        <button class="decimal js-orange">.</button>
-        <button class="zero js-black">0</button>
-        <button class="divide js-orange">/</button>
-        <button class="equal js-orange">=</button>
+    <div class="context-menu-divider"></div>
+    <div class="context-menu-item" data-action="clear">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+      Clear Entry
     </div>
-    <div>
-        <button class="clear">Clear</button>
+    <div class="context-menu-item" data-action="help">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+      Help
     </div>
-    <script src="script.js"></script>
+  </div>
+
+  <!-- ============================
+       MAIN CALCULATOR APP
+       ============================ -->
+  <div class="calculator-wrapper">
+    <div class="calculator" id="calculator">
+
+      <!-- Header with theme toggle -->
+      <div class="calc-header">
+        <div class="calc-brand">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="16" y1="10" x2="16" y2="10.01"></line><line x1="12" y1="10" x2="12" y2="10.01"></line><line x1="8" y1="10" x2="8" y2="10.01"></line><line x1="16" y1="14" x2="16" y2="14.01"></line><line x1="12" y1="14" x2="12" y2="14.01"></line><line x1="8" y1="14" x2="8" y2="14.01"></line><line x1="16" y1="18" x2="16" y2="18.01"></line><line x1="12" y1="18" x2="12" y2="18.01"></line><line x1="8" y1="18" x2="8" y2="18.01"></line></svg>
+          <span>Calculator</span>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark theme">
+          <!-- Sun icon -->
+          <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <!-- Moon icon -->
+          <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+      </div>
+
+      <!-- Display area -->
+      <div class="calc-display-wrapper">
+        <!-- Memory indicator badge -->
+        <div class="memory-indicator" id="memory-indicator">
+          <span class="memory-badge">MEM</span>
+          <span class="memory-value" id="memory-value">0</span>
+        </div>
+        <!-- Previous expression -->
+        <div class="calc-previous" id="previous-operand"></div>
+        <!-- Main display -->
+        <div class="calc-display" id="display">0</div>
+      </div>
+
+      <!-- Memory buttons row -->
+      <div class="memory-buttons">
+        <button class="btn-memory" data-memory="mc">MC</button>
+        <button class="btn-memory" data-memory="mr">MR</button>
+        <button class="btn-memory" data-memory="m-minus">M-</button>
+        <button class="btn-memory" data-memory="m-plus">M+</button>
+      </div>
+
+      <!-- History panel (collapsible) -->
+      <div class="history-panel" id="history-panel">
+        <div class="history-header">
+          <span>History</span>
+          <button class="history-clear" id="history-clear">Clear</button>
+        </div>
+        <div class="history-list" id="history-list">
+          <div class="history-empty">No calculations yet</div>
+        </div>
+      </div>
+
+      <!-- Button grid -->
+      <div class="calc-buttons">
+        <!-- Row 1 -->
+        <button class="btn btn-function" data-action="clear">C</button>
+        <button class="btn btn-function" data-action="backspace">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path><line x1="18" y1="9" x2="12" y2="15"></line><line x1="12" y1="9" x2="18" y2="15"></line></svg>
+        </button>
+        <button class="btn btn-function" data-action="percent">%</button>
+        <button class="btn btn-operator" data-action="operator" data-value="/">&divide;</button>
+
+        <!-- Row 2 -->
+        <button class="btn btn-number" data-number>7</button>
+        <button class="btn btn-number" data-number>8</button>
+        <button class="btn btn-number" data-number>9</button>
+        <button class="btn btn-operator" data-action="operator" data-value="*">&times;</button>
+
+        <!-- Row 3 -->
+        <button class="btn btn-number" data-number>4</button>
+        <button class="btn btn-number" data-number>5</button>
+        <button class="btn btn-number" data-number>6</button>
+        <button class="btn btn-operator" data-action="operator" data-value="-">&minus;</button>
+
+        <!-- Row 4 -->
+        <button class="btn btn-number" data-number>1</button>
+        <button class="btn btn-number" data-number>2</button>
+        <button class="btn btn-number" data-number>3</button>
+        <button class="btn btn-operator" data-action="operator" data-value="+">+</button>
+
+        <!-- Row 5 -->
+        <button class="btn btn-function" data-action="sign">+/-</button>
+        <button class="btn btn-number" data-number>0</button>
+        <button class="btn btn-number" data-number=".">.</button>
+        <button class="btn btn-equals" data-action="equals">=</button>
+
+        <!-- Row 6 -->
+        <button class="btn btn-function" data-action="paren-open">(</button>
+        <button class="btn btn-function" data-action="paren-close">)</button>
+        <button class="btn btn-history-toggle" data-action="history-toggle" id="history-toggle">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><polyline points="23 20 23 14 17 14"></polyline><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"></path></svg>
+          <span>Hist</span>
+        </button>
+        <button class="btn btn-equals btn-equals-wide" data-action="equals-double">==</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Keyboard shortcuts hint (footer) -->
+  <div class="keyboard-hint">
+    <kbd>Enter</kbd> Calculate &nbsp; <kbd>Esc</kbd> Clear &nbsp; <kbd>Backspace</kbd> Delete &nbsp; <kbd>()</kbd> Parentheses
+  </div>
+
+  <!-- JS modules -->
+  <script src="js/calculator.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/cursor.js"></script>
+  <script src="js/preloader.js"></script>
+  <script src="js/rightclick.js"></script>
 </body>
 </html>

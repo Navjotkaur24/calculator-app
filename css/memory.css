@@ -1,0 +1,109 @@
+/* ============================================
+   CALCULATOR V4 — MEMORY STYLES
+   Memory indicator badge + memory button row
+   ============================================ */
+
+/* ============================================
+   1. MEMORY INDICATOR (badge near display)
+   ============================================ */
+.memory-indicator {
+  position: absolute;
+  top: 10px;
+  left: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+
+.memory-indicator.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Glowing MEM badge */
+.memory-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  color: #ffffff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 6px;
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.5), 0 2px 6px rgba(99, 102, 241, 0.3);
+  animation: memGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes memGlow {
+  0% { box-shadow: 0 0 8px rgba(99, 102, 241, 0.4); }
+  100% { box-shadow: 0 0 16px rgba(99, 102, 241, 0.7), 0 0 24px rgba(139, 92, 246, 0.3); }
+}
+
+/* Memory value display */
+.memory-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  opacity: 0.8;
+  max-width: 80px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ============================================
+   2. MEMORY BUTTONS ROW
+   ============================================ */
+.memory-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.btn-memory {
+  height: 38px;
+  border: 1px solid var(--border-button);
+  border-radius: 12px;
+  background: var(--bg-memory);
+  color: var(--text-button-function);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: none;
+  transition: var(--transition-default);
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+}
+
+.btn-memory:hover {
+  background: rgba(99, 102, 241, 0.3);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+}
+
+.btn-memory:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* Active state for memory buttons */
+.btn-memory.pressed {
+  animation: memPress 0.2s ease-out;
+}
+
+@keyframes memPress {
+  0% { transform: scale(1); }
+  50% { transform: scale(0.92); }
+  100% { transform: scale(1); }
+}
